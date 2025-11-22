@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlyHigh - Search Flights</title>
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<link rel="stylesheet" href="css/bootstrap.min.js">
+<link rel="stylesheet" href="CSS/Style.css">
+
+<style>
+body { 
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+  background:linear-gradient(135deg,#667eea 0%,#764ba2 100%); 
+  color:white; 
+  padding-top:70px; 
+  display:flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin:0;
+}
+.navbar { 
+  background: rgba(26,26,46,0.95);
+  backdrop-filter: blur(10px);
+}
+.search-section { padding:50px 0; }
+.search-box { 
+  background: rgba(255,255,255,0.15); 
+  padding:40px; 
+  border-radius:20px; 
+  backdrop-filter:blur(8px); 
+  max-width:1000px; 
+  margin:0 auto; 
+}
+.passenger-label { font-weight: 600; margin-bottom: 5px; display: block; color: #fff; }
+footer {
+  background: #000; 
+  color: #fff; 
+  text-align: center; 
+  padding: 18px 12px;
+  margin-top: auto;
+  width: 100%;
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="fas fa-plane-departure"></i> FlyHigh</a>
+  </div>
+</nav>
+
+<section class="search-section">
+  <div class="container">
+    <div class="search-box">
+      <h3 class="text-center mb-4">Search Flights</h3>
+      <form id="searchForm" class="row g-3 justify-content-center">
+
+        <!-- Trip type -->
+        <div class="col-12 text-center mb-3">
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="tripType" id="oneWay" value="oneway" checked>
+            <label class="form-check-label" for="oneWay">One-way</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="tripType" id="returnTrip" value="return">
+            <label class="form-check-label" for="returnTrip">Return</label>
+          </div>
+        </div>
+
+        <!-- From and To -->
+        <div class="col-12 col-md-4">
+          <select id="from" class="form-select" required></select>
+        </div>
+        <div class="col-12 col-md-4">
+          <select id="to" class="form-select" required></select>
+        </div>
+
+        <!-- Dates -->
+        <div class="col-12 col-md-4 d-flex gap-2">
+          <input type="date" id="departDate" class="form-control" placeholder="Departure" required>
+          <input type="date" id="returnDate" class="form-control" placeholder="Return" style="display:none;">
+        </div>
+
+        <!-- Passengers -->
+        <div class="col-12 col-md-2">
+          <label class="passenger-label" for="adults">Adults</label>
+          <select id="adults" class="form-select" required></select>
+        </div>
+        <div class="col-12 col-md-2">
+          <label class="passenger-label" for="children">Children</label>
+          <select id="children" class="form-select" required></select>
+        </div>
+        <div class="col-12 col-md-2">
+          <label class="passenger-label" for="infants">Infants</label>
+          <select id="infants" class="form-select" required></select>
+        </div>
+
+        <!-- Class -->
+        <div class="col-12 col-md-3">
+          <label class="passenger-label" for="flightClass">Class</label>
+          <select id="flightClass" class="form-select" required>
+            <option value="">Select Class</option>
+            <option value="Economy">Economy</option>
+            <option value="Business">Business</option>
+            <option value="First">First</option>
+          </select>
+        </div>
+
+        <!-- Baggage -->
+        <div class="col-12 col-md-3">
+          <label class="passenger-label" for="baggage">Baggage</label>
+          <select id="baggage" class="form-select" required>
+            <option value="">Select Baggage</option>
+            <option value="With Bag">With Bag</option>
+            <option value="Without Bag">Without Bag</option>
+          </select>
+        </div>
+
+        <div class="col-12 text-center mt-3">
+          <button type="submit" class="btn btn-primary">Search Flights</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2025 FlyHigh. All Rights Reserved.</p>
+  <p>Contact: +971 50 123 4567 | support@flyhigh.com</p>
+</footer>
+<script>
+// Cities with codes
+const cities = [
+  {name:'Dubai', code:'DXB'},
+  {name:'London', code:'LON'},
+  {name:'Paris', code:'PAR'},
+  {name:'Tokyo', code:'TYO'},
+  {name:'Sydney', code:'SYD'}
+];
+
+// Populate selects
+function populateSelects(){
+  const fromSelect = $('#from');
+  const toSelect = $('#to');
+  fromSelect.empty().append('<option value="">From</option>');
+  toSelect.empty().append('<option value="">To</option>');
+  cities.forEach(c=>{
+    fromSelect.append(`<option value="${c.code}">${c.name} (${c.code})</option>`);
+    toSelect.append(`<option value="${c.code}">${c.name} (${c.code})</option>`);
+  });
+}
+
+// Update selects to prevent choosing same city
+function updateSelects(){
+  const fromVal = $('#from').val();
+  const toVal = $('#to').val();
+  populateSelects();
+  if(fromVal) $('#to').find(`option[value="${fromVal}"]`).remove();
+  if(toVal) $('#from').find(`option[value="${toVal}"]`).remove();
+  $('#from').val(fromVal);
+  $('#to').val(toVal);
+}
+
+// Populate passengers
+function populatePassengers(){
+  for(let i=1;i<=9;i++) $('#adults').append(`<option value="${i}">${i}</option>`);
+  for(let i=0;i<=8;i++) $('#children').append(`<option value="${i}">${i}</option>`);
+  for(let i=0;i<=2;i++) $('#infants').append(`<option value="${i}">${i}</option>`);
+}
+
+$(document).ready(function(){
+  populateSelects();
+  populatePassengers();
+
+  $('#from, #to').on('change', updateSelects);
+  $('#departDate').attr('min', new Date().toISOString().split('T')[0]);
+  $('#returnDate').attr('min', new Date().toISOString().split('T')[0]);
+
+  // Show/hide return date
+  $('input[name="tripType"]').on('change', function(){
+    if($('#returnTrip').is(':checked')){
+      $('#returnDate').show();
+      $('#returnDate').attr('required', true);
+    } else {
+      $('#returnDate').hide();
+      $('#returnDate').val('');
+      $('#returnDate').attr('required', false);
+    }
+  });
+
+  // Form submit
+  $('#searchForm').on('submit', function(e){
+    e.preventDefault();
+    const from = $('#from').val();
+    const to = $('#to').val();
+    const depart = $('#departDate').val();
+    const ret = $('#returnDate').val();
+    const adults = $('#adults').val();
+    const children = $('#children').val();
+    const infants = $('#infants').val();
+    const fClass = $('#flightClass').val();
+    const baggage = $('#baggage').val();
+
+    if(!from || !to || !depart || !adults || !children || !infants || !fClass || !baggage || ($('#returnTrip').is(':checked') && !ret)){
+      alert('Please fill all fields');
+      return;
+    }
+
+    // Save data to localStorage
+    localStorage.setItem('selectedFrom', from);
+    localStorage.setItem('selectedTo', to);
+    localStorage.setItem('selectedDepart', depart);
+    localStorage.setItem('selectedReturn', ret);
+    localStorage.setItem('selectedAdults', adults);
+    localStorage.setItem('selectedChildren', children);
+    localStorage.setItem('selectedInfants', infants);
+    localStorage.setItem('selectedClass', fClass);
+    localStorage.setItem('selectedBaggage', baggage);
+
+    window.location.href = 'result.html';
+  });
+});
+</script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/main.js"></script>
+
+
+</body>
+</html>

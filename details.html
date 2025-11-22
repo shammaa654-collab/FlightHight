@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlyHigh - Flight Details</title>
+
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<link rel="stylesheet" href="css/bootstrap.min.js">
+<link rel="stylesheet" href="CSS/Style.css">
+
+<style>
+body {
+  background: linear-gradient(135deg,#667eea,#764ba2);
+  color: white;
+  font-family: Arial, sans-serif;
+  padding-top: 70px;
+}
+
+.details-card {
+  max-width: 600px;
+  margin: auto;
+  background: rgba(255,255,255,0.15);
+  padding: 25px;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+}
+
+/* Buttons same style */
+.action-btn {
+  background: #764ba2;
+  color: white;
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  text-align: center;
+  display: block;
+  margin-top: 12px;
+  text-decoration: none !important;   /* ← Removes underline */
+}
+.action-btn:hover {
+  background: #522c7a;
+  color: white;
+  text-decoration: none !important;   /* ← Ensures no underline on hover */
+}
+
+/* Footer */
+footer {
+  background: #000;
+  color: #fff;
+  padding: 18px 12px;
+  text-align: center;
+  margin-top: auto;
+  width: 100%;
+}
+footer p {
+  margin: 4px 0;
+  font-size: 0.95rem;
+}
+
+@media(max-width:767px){
+  .page-title{ font-size:2.2rem; }
+  .hero-btn{ font-size:1.7rem; padding:10px 28px; }
+  .destination-img{ height:140px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="details-card">
+  <h3 class="text-center">Flight Details</h3>
+  <div id="flightInfo"></div>
+
+  <button class="action-btn" onclick="goToPayment()">Confirm & Pay</button>
+
+  <a href="result.html" class="action-btn">Back to Results</a>
+</div>
+
+<script>
+const flight = JSON.parse(localStorage.getItem("selectedFlightDetails"));
+const box = document.getElementById("flightInfo");
+
+if (!flight) {
+  box.innerHTML = "<p>No flight selected.</p>";
+} else {
+  box.innerHTML = `
+    <p><strong>Flight:</strong> ${flight.flight}</p>
+    <p><strong>Airline:</strong> ${flight.airline}</p>
+    <p><strong>From:</strong> ${flight.from}</p>
+    <p><strong>To:</strong> ${flight.to}</p>
+    <p><strong>Departure Date:</strong> ${flight.depart}</p>
+    ${flight.returnDate ? `<p><strong>Return Date:</strong> ${flight.returnDate}</p>` : ""}
+    <p><strong>Class:</strong> ${flight.class}</p>
+    <p><strong>Adults:</strong> ${flight.adults}</p>
+    <p><strong>Children:</strong> ${flight.children}</p>
+    <p><strong>Infants:</strong> ${flight.infants}</p>
+    <p><strong>Your Baggage Choice:</strong> ${flight.passengerBaggageChoice}</p>
+    <p><strong>Ticket Bag Weight:</strong> ${flight.ticketBagWeight}</p>
+    <p><strong>Total Price:</strong> ${flight.price} AED</p>
+  `;
+}
+
+function goToPayment() {
+  window.location.href = "Booking & Payment.html";
+}
+</script>
+</script>
+<footer role="contentinfo">
+  <p>© 2025 Flight Booking System. All Rights Reserved.</p>
+  <p>Contact us: +971 50 123 4567 | support@flightbooking.com</p>
+</footer>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/main.js"></script>
+
+
+</body>
+</html>

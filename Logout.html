@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FlyHigh - Logout</title>
+
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<link rel="stylesheet" href="css/bootstrap.min.js">
+<link rel="stylesheet" href="CSS/Style.css">
+
+  <style>
+    body, html {
+      height: 100%;
+      margin: 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    .logout-container {
+      background: #fff;
+      padding: 50px 45px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+      animation: fadeIn 0.55s ease-in-out;
+      max-width: 380px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .logout-icon {
+      font-size: 4.5rem;
+      color: #667eea;
+      margin-bottom: 15px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="logout-container">
+    <i class="fas fa-check-circle logout-icon"></i>
+    <h2>Logout Successful</h2>
+    <p class="text-muted">Redirecting to home page…</p>
+
+    <div class="spinner-border text-primary mt-3" style="width: 3rem; height: 3rem;"></div>
+  </div>
+
+  <script>
+    // Destroy session on backend
+    fetch("/logout", { method: "POST" })
+      .finally(() => {
+        setTimeout(() => {
+          window.location.href = "index.html";
+        }, 1500);
+      });
+  </script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <script src="js/main.js"></script>
+
+</body>
+</html>

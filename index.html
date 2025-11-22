@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FlightHigh</title>
+
+<!-- Bootstrap CSS -->
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<link rel="stylesheet" href="css/bootstrap.min.js">
+
+<link rel="stylesheet" href="CSS/Style.css">
+
+<style>
+/* Body and background */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-top: 56px; /* offset for fixed top menu */
+}
+
+/* Fixed top menu */
+/* Fixed top menu - tighter version */
+.top-links {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #000;
+  padding: 6px 12px; /* reduced from 10px 16px */
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.top-links a { 
+  color: #fff; 
+  font-weight: 600; 
+  text-decoration: none; 
+  display: flex;
+  align-items: center;
+  font-size: 0.95rem; /* slightly smaller font */
+}
+.top-links a i { margin-right: 4px; } /* smaller icon spacing */
+.top-links a:hover { color: #0d6efd; }
+
+/* Main container */
+.container-main {
+  max-width: 1100px;
+  width: 100%;
+  margin: 24px auto;
+  padding: 0 16px;
+  flex: 1 0 auto;
+  text-align: center;
+}
+
+/* Page Title */
+.page-title {
+  font-size: 3rem;
+  font-weight: 900;
+  margin-bottom: 24px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+/* Centered Main Book Now button */
+.hero-btn {
+  display: inline-block;
+  background: #0d6efd;
+  color: #fff;
+  font-weight: 600;
+  font-size: 2rem;  
+  padding: 12px 36px; 
+  border-radius: 12px;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.3s ease;
+  margin-bottom: 40px;
+}
+.hero-btn:hover {
+  background: #0b5ed7;
+  transform: scale(1.05);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Destinations Section */
+.destinations-section {
+  margin-top: 22px;
+  margin-bottom: 28px;
+}
+.destination-card{
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  color: #222;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  transition: transform .28s ease, box-shadow .28s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  cursor: default;
+  text-decoration: none;
+}
+.destination-card:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 18px 38px rgba(0,0,0,0.18);
+}
+.destination-img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  display:block;
+}
+.destination-body{
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  flex:1;
+  text-align:center;
+}
+.destination-name{
+  font-weight:700;
+  font-size:1.12rem;
+  margin-bottom:6px;
+}
+.destination-desc{
+  color:#666;
+  font-size:0.95rem;
+  margin-bottom:10px;
+}
+
+/* Footer */
+footer {
+  background: #000;
+  color: #fff;
+  padding: 18px 12px;
+  text-align: center;
+  margin-top: auto;
+  width: 100%;
+}
+footer p {
+  margin: 4px 0;
+  font-size: 0.95rem;
+}
+
+@media(max-width:767px){
+  .page-title{ font-size:2.2rem; }
+  .hero-btn{ font-size:1.7rem; padding:10px 28px; }
+  .destination-img{ height:140px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Top links menu -->
+<div class="top-links">
+  <div class="container-main d-flex justify-content-center gap-3">
+    <a href="login.html"><i class="fa fa-user"></i> Login</a>
+    <a href="register.html"><i class="fa fa-user-plus"></i> Register</a>
+  </div>
+</div>
+
+<main class="container-main" role="main">
+  <!-- Page Title -->
+  <div class="page-title">FlightHigh</div>
+
+  <!-- Centered Main Book Now button -->
+  <a href="search.html" class="hero-btn" role="link">Book Now</a>
+
+  <!-- Destinations Section -->
+  <section class="destinations-section" aria-label="Popular destinations">
+    <div class="row g-4 justify-content-center">
+
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="destination-card">
+          <img src="images/paris.jpg" alt="Paris" class="destination-img" />
+          <div class="destination-body">
+            <div class="destination-name">Paris</div>
+            <div class="destination-desc">City of lights & romance</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="destination-card">
+          <img src="images/London.jpg" alt="London" class="destination-img" />
+          <div class="destination-body">
+            <div class="destination-name">London</div>
+            <div class="destination-desc">Historic & modern blend</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="destination-card">
+          <img src="images/Dubai.jpg" alt="Dubai" class="destination-img" />
+          <div class="destination-body">
+            <div class="destination-name">Dubai</div>
+            <div class="destination-desc">Luxury & skyline</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="destination-card">
+          <img src="images/Tokyo.jpg" alt="Tokyo" class="destination-img" />
+          <div class="destination-body">
+            <div class="destination-name">Tokyo</div>
+            <div class="destination-desc">Culture & tech</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer role="contentinfo">
+  <p>© 2025 Flight Booking System. All Rights Reserved.</p>
+  <p>Contact us: +971 50 123 4567 | support@flightbooking.com</p>
+</footer>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!--JS -->
+<script src="js/main.js"></script>
+
+</body>
+</html>
